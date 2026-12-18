@@ -5,13 +5,17 @@ from pathlib import Path
 
 # SPDX-License-Identifier: MIT
 
-STAGE = ["Opening the fridge at midnight", "isn't hunger,", "it's an encore:"]
-ACT = "the light applauds, the leftovers bow,"
-TITLE = "and I pretend I came for water."
+SCENE = {
+    "cue": "Opening the fridge at midnight isn't hunger, it's an encore:",
+    "cast": "the light applauds, the leftovers bow,",
+    "exit": "and I take my bow holding only a glass of water.",
+}
 
 
 def curtain_up() -> str:
-    sentence = " ".join(STAGE + [ACT, TITLE])
+    sentence = " ".join(SCENE.values())
+    if sentence.count("midnight") != 1:
+        raise ValueError("the scene happens once a night")
     if not (1 <= len(sentence) <= 200):
         raise ValueError(f"entry length {len(sentence)} out of bounds")
     return sentence
@@ -19,6 +23,7 @@ def curtain_up() -> str:
 
 def main() -> None:
     text = curtain_up()
+    assert "\n" not in text, "one line, one encore"
     default = Path("/output/entry.txt")
     fallback_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if default.parent.exists():
